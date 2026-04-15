@@ -1,0 +1,70 @@
+﻿<Page x:Class="PartnerApp.ProductsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Продукция"
+      Background="#FFFFFF">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Продукция компании" FontSize="26" FontWeight="Bold" FontFamily="Segoe UI" 
+                   Foreground="#333" Margin="0,0,0,20" Grid.Row="0"/>
+
+        <!-- Поиск -->
+        <Border Grid.Row="1" Background="#F4E8D3" CornerRadius="10" Padding="18" Margin="0,0,0,20">
+            <TextBox x:Name="txtSearch" FontSize="14" Height="40" Padding="10,8"
+                     TextChanged="TxtSearch_TextChanged"/>
+        </Border>
+
+        <!-- Список продуктов -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="productsList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,0,0,12" Padding="18" CornerRadius="10" Background="#F4E8D3">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Артикул -->
+                                <Border Grid.Row="0" Background="#67BA80" CornerRadius="12" Padding="8,3" HorizontalAlignment="Left">
+                                    <TextBlock Text="{Binding Article}" FontSize="11" Foreground="White" FontWeight="SemiBold"/>
+                                </Border>
+
+                                <!-- Название продукта -->
+                                <TextBlock Grid.Row="1" Text="{Binding Name}" FontSize="17" FontWeight="Bold" 
+                                           FontFamily="Segoe UI" Margin="0,10,0,5"/>
+
+                                <!-- Мин. цена -->
+                                <TextBlock Grid.Row="2" FontSize="13" Margin="0,3,0,0">
+                                    <TextBlock.Text>
+                                        <MultiBinding StringFormat="💰 Мин. цена: {0:C2}">
+                                            <Binding Path="MinPrice"/>
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
+
+                                <!-- Часы производства -->
+                                <TextBlock Grid.Row="3" FontSize="12" Foreground="#666" Margin="0,3,0,0">
+                                    <TextBlock.Text>
+                                        <MultiBinding StringFormat="⏱️ Часы производства: {0}">
+                                            <Binding Path="ProductionHours" TargetNullValue="не указано"/>
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Page>
